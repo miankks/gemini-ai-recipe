@@ -24,6 +24,8 @@ const ChefClaude = () => {
     }
 
     const getRecipe = async () => {
+        console.log('clicked');
+        
         setLoading(true)
         setError("")
 
