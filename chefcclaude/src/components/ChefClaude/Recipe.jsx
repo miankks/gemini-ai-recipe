@@ -1,3 +1,4 @@
+import ReactMarkdown from 'react-markdown'
 const Recipe = ({ recipe }) => {
     return (
         <section>
@@ -8,7 +9,9 @@ const Recipe = ({ recipe }) => {
                 aria-live="polite"
             >
                 <div style={{ whiteSpace: "pre-wrap" }}>
-                    {recipe}
+                    <ReactMarkdown>
+                        {recipe}
+                    </ReactMarkdown>
                 </div>
             </article>
         </section>

@@ -69,6 +69,7 @@ const ChefClaude = () => {
             toggleRecipeShown = {toggleRecipeShown}
             ingredients= {ingredients}
             getRecipe={getRecipe}
+            generatedRecipe={generatedRecipe}
             /> : 'Please add ingredients'}
         {loading ? (
             <div className="loading-container">

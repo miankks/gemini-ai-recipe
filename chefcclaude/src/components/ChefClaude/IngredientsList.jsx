@@ -1,6 +1,6 @@
 
 // const IngredientsList = ({toggleRecipeShown, ingredients, getRecipe}) => {
-const IngredientsList = ({ingredients, getRecipe}) => {
+const IngredientsList = ({ingredients, getRecipe, generatedRecipe}) => {
        const ingredientsListItems = ingredients.map((ingredient, index) => (
             <li key={index}>{ingredient}</li>
         )
@@ -11,14 +11,14 @@ const IngredientsList = ({ingredients, getRecipe}) => {
             <ul className="ingredients-list" aria-live="polite">
             {ingredientsListItems}
             </ul>
-            {ingredients.length > 3 ? <div className="get-recipe-container">
+            {ingredients.length > 3 && !generatedRecipe ? <div className="get-recipe-container">
                 <div>
                     <h3>Ready for a recipe?</h3>
                     <p>Generate a recipe from your list of ingredients.</p>
                 </div>
                 {/* <button onClick={toggleRecipeShown}>Get a recipe</button> */}
                 <button onClick={getRecipe}>Get a recipe</button>
-            </div> : 'Atleast 4 ingredients to get recipe.'}
+            </div> : !generatedRecipe ? 'Atleast 4 ingredients to get recipe.' : ''}
         </section>
   )
 }
