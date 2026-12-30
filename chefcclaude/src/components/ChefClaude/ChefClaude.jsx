@@ -2,6 +2,7 @@ import { useState } from "react"
 import Recipe from "./Recipe"
 import IngredientsList from "./IngredientsList"
 import { getRecipeFromGemini } from "../../ai.js";
+import './ChefClaude.css'
 
 const ChefClaude = () => {
     const [ingredients, setIngredients] = useState([])
@@ -24,15 +25,11 @@ const ChefClaude = () => {
     }
 
     const getRecipe = async () => {
-        console.log('clicked');
-        
         setLoading(true)
         setError("")
 
         try {
             const recipe = await getRecipeFromGemini(ingredients)
-            console.log(recipe);
-            
             setGeneratedRecipe(recipe)
             setRecipeShown(true)
         } catch (err) {
@@ -41,6 +38,12 @@ const ChefClaude = () => {
         } finally {
             setLoading(false)
         }
+    }
+    
+    const getToNewRecipe = () => {
+        setIngredients([])
+        setGeneratedRecipe("")
+        setRecipeShown(false)
     }
     
 
@@ -55,6 +58,11 @@ const ChefClaude = () => {
             />
             <button >Add ingredient</button>
         </form>
+        {recipeShown && 
+            <div className="btn-container">
+                <button onClick={getToNewRecipe} className="new-recipe-btn">Want new recipe?</button>
+            </div>
+        }
         {error && <p className="error-message">{error}</p>}
         {ingredients.length > 0 ? 
         <IngredientsList 
