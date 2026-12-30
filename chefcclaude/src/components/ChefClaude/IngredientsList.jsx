@@ -1,5 +1,6 @@
 
-const IngredientsList = ({toggleRecipeShown, ingredients, getRecipe}) => {
+// const IngredientsList = ({toggleRecipeShown, ingredients, getRecipe}) => {
+const IngredientsList = ({ingredients, getRecipe}) => {
        const ingredientsListItems = ingredients.map((ingredient, index) => (
             <li key={index}>{ingredient}</li>
         )

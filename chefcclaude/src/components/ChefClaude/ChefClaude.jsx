@@ -55,13 +55,21 @@ const ChefClaude = () => {
             />
             <button >Add ingredient</button>
         </form>
+        {error && <p className="error-message">{error}</p>}
         {ingredients.length > 0 ? 
         <IngredientsList 
             toggleRecipeShown = {toggleRecipeShown}
             ingredients= {ingredients}
             getRecipe={getRecipe}
             /> : 'Please add ingredients'}
-        {recipeShown && <Recipe recipe={generatedRecipe}/>}
+        {loading ? (
+            <div className="loading-container">
+                <div className="spinner"></div>
+                    <p>Chef Gemini is preparing your recipe...</p>
+                </div>
+            ) : (
+                recipeShown && <Recipe recipe={generatedRecipe} />
+            )}
     </main>
   )
 }
